@@ -1,0 +1,97 @@
+% MATH NOTES — copy this folder into LaTeX/math and rename it.
+% The contents page and the open questions list update themselves
+% on every compile (sometimes they need one extra save to catch up).
+\documentclass[10pt]{article}
+\usepackage{fullpage}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{setspace}
+\onehalfspacing          % notes get long; change to \doublespacing if you prefer
+\usepackage[hidelinks]{hyperref}   % makes the contents clickable
+
+% ---------- Theorem-style blocks, numbered by section (2.1, 2.2, ...) ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ---------- Quirk: open questions ----------
+% Write \q{...} anywhere you get stuck. It shows up in the text,
+% and also gets collected on a list at the end, with page numbers.
+\makeatletter
+\newcommand{\q}[1]{%
+  \textbf{[?]}~\textit{#1}%
+  \addcontentsline{qst}{subsection}{#1}}
+\newcommand{\openquestions}{%
+  \section*{Open questions}
+  \@starttoc{qst}}
+\makeatother
+
+% ---------- Shortcuts ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+
+\begin{document}
+
+\title{Big Title}
+\author{Aditya R. Pardeshi}
+
+\maketitle
+\thispagestyle{empty}
+
+\tableofcontents
+\newpage
+
+\section{Limits}
+
+\begin{definition}
+A sequence $(a_n)$ \emph{converges} to $L$ if for every $\varepsilon > 0$
+there exists $N \in \N$ such that $\lvert a_n - L \rvert < \varepsilon$
+for all $n \ge N$.
+\end{definition}
+
+\begin{theorem}
+A convergent sequence has exactly one limit.
+\end{theorem}
+
+\begin{proof}
+Suppose $a_n \to L$ and $a_n \to M$. For any $\varepsilon > 0$, pick $n$
+large enough that both $\lvert a_n - L\rvert$ and $\lvert a_n - M\rvert$
+are below $\varepsilon/2$. Then $\lvert L - M \rvert < \varepsilon$, so $L = M$.
+\end{proof}
+
+\q{Does this still hold in any metric space?}
+
+\subsection{Examples}
+
+\begin{example}
+$\frac{1}{n} \to 0$, since $\frac{1}{n} < \varepsilon$ whenever $n > \frac{1}{\varepsilon}$.
+\end{example}
+
+\section{Continuity}
+
+\begin{definition}
+$f\colon \R \to \R$ is \emph{continuous at $a$} if $\lim_{x \to a} f(x) = f(a)$.
+\end{definition}
+
+\begin{remark}
+Continuity at every point of an interval is what people usually mean by
+``you can draw it without lifting your pen.''
+\end{remark}
+
+\q{Why is $\sin(1/x)$ not continuous at $0$, no matter how we define $f(0)$?}
+
+\openquestions
+
+\end{document}

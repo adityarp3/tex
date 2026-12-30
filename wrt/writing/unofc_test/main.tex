@@ -1,0 +1,58 @@
+% UNOFFICIAL WRITING — short journal entry, article, or quick manifesto.
+% No cover page, no contents. Title, date, go.
+% Copy this folder into LaTeX/writing and rename it.
+\documentclass[11pt]{article}
+\usepackage[margin=1.3in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\pagestyle{plain}
+
+% ---------- Headings: bold, compact, unnumbered ----------
+% Use \section{...} and \subsection{...} as normal.
+% To number them (1, 1.1, ...), change the 0 below to 2.
+\usepackage{titlesec}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.6em}{0.3em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.1em}
+
+% ---------- Scene break: use \brk inside a section when the thought shifts ----------
+\newcommand{\brk}{\par\vspace{0.4em}\begin{center}$\ast$\quad$\ast$\quad$\ast$\end{center}\vspace{0.2em}\par}
+
+\begin{document}
+
+\title{Title}
+\author{Author}
+
+\maketitle
+
+\section{The problem}
+
+Start writing immediately. The first sentence should do the work a cover
+page would do in the official template.
+
+Short paragraphs. One idea each. Say the thing, then move on.
+
+\subsection{Why it matters}
+
+A subsection narrows the point without breaking the flow.
+
+\subsection{What gets in the way}
+
+Another angle on the same problem.
+
+\section{What to do about it}
+
+A new section for a new movement in the argument.
+
+\brk
+
+A shift in thought that doesn't deserve its own heading gets a break instead.
+
+\end{document}

@@ -1,0 +1,95 @@
+% OFFICIAL WRITING — reads like a math book.
+% Cover page, contents, then numbered sections.
+% Copy this folder into LaTeX/writing and rename it.
+\documentclass[11pt]{article}
+\usepackage[margin=1.25in]{geometry}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{setspace}
+\setstretch{1.2}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Details ----------
+\newcommand{\doctitle}{Title}
+\newcommand{\docsubtitle}{Subtitle}
+\newcommand{\docauthor}{Author}
+
+% ---------- Running headers, like a textbook ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\nouppercase{\rightmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+
+% ---------- Numbered statements: Claim 2.1, Principle 2.2, ... ----------
+\theoremstyle{plain}
+\newtheorem{claim}{Claim}[section]
+\newtheorem{principle}[claim]{Principle}
+\theoremstyle{definition}
+\newtheorem{definition}[claim]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[claim]{Remark}
+
+\begin{document}
+
+% ---------- Cover page ----------
+\begin{titlepage}
+  \hypersetup{pageanchor=false}
+  \centering
+  \vspace*{0.3\textheight}
+  {\LARGE\bfseries \doctitle\par}
+  \vspace{0.6em}
+  {\large \docsubtitle\par}
+  \vspace{2.5em}
+  {\docauthor\par}
+  \vspace{0.3em}
+  {\small\today\par}
+  \vfill
+\end{titlepage}
+
+% ---------- Front matter: roman page numbers ----------
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+
+\section*{Preface}
+\addcontentsline{toc}{section}{Preface}
+\markright{Preface}
+A short note on why this was written and who it is for.
+
+\newpage
+% ---------- Main text: arabic page numbers ----------
+\pagenumbering{arabic}
+
+\section{Foundations}
+
+State the starting point. Every later section should be able to point back
+here, the way a textbook refers to an earlier definition.
+
+\begin{definition}
+A \emph{term} is defined here, once, and used consistently afterwards.
+\end{definition}
+
+\begin{principle}\label{pr:first}
+A core principle, stated in one or two sentences.
+\end{principle}
+
+\begin{remark}
+A side comment that clarifies without interrupting the argument.\footnote{Footnotes work too.}
+\end{remark}
+
+\section{Consequences}
+
+By Principle~\ref{pr:first}, something follows. Cross-references like this
+renumber themselves if you reorder the document.
+
+\begin{claim}
+A claim that follows from the foundations.
+\end{claim}
+
+\subsection{Objections}
+
+Address the strongest objection here.
+
+\end{document}

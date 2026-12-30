@@ -1,0 +1,32 @@
+% MATH PROBLEMS — copy this folder into LaTeX/math and rename it.
+\documentclass[10pt]{article}
+\usepackage{fullpage}
+\usepackage{amsmath}
+\usepackage{amssymb}   % added: needed for \mathbb{R}, \therefore, etc.
+\usepackage{mathtools}
+\usepackage{setspace}
+\doublespacing
+
+\begin{document}
+
+\title{Title}
+\author{Author}
+
+\maketitle
+
+\section*{Problem 1}
+
+Write the problem or your answer here. Inline math: $f(x) = x^2$.
+Displayed math:
+\[
+  \int_0^1 x^2 \, dx = \frac{1}{3}.
+\]
+
+\section*{Problem 2}
+
+\begin{align*}
+  (a + b)^2 &= a^2 + 2ab + b^2 \\
+            &\ge 4ab.
+\end{align*}
+
+\end{document}
